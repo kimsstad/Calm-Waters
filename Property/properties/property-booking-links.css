@@ -87,6 +87,12 @@ a.booking-platform-card:focus-visible {
   line-height: 1.6;
 }
 
+@media (min-width: 901px) {
+  .booking-platform-card:only-child {
+    grid-column: 2;
+  }
+}
+
 @media (max-width: 900px) {
   .booking-platforms {
     grid-template-columns: 1fr;

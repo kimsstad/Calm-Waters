@@ -35,8 +35,18 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Stage site files
+        env:
+          PUBLISH_GREEN_EAVES: 'false'
         run: |
           mkdir -p site-dist
+          draft_excludes=()
+          if [[ "$PUBLISH_GREEN_EAVES" != 'true' ]]; then
+            draft_excludes+=(
+              --exclude='/Property/properties/Green-Eaves.html'
+              --exclude='/Resources/GreenEaves/'
+            )
+          fi
+
           rsync -av --delete \
             --exclude='.git/' \
             --exclude='.github/' \
@@ -44,7 +54,13 @@ jobs:
             --exclude='node_modules/' \
             --exclude='generated/' \
             --exclude='test-results/' \
+            "${draft_excludes[@]}" \
             ./ site-dist/
+
+          if [[ "$PUBLISH_GREEN_EAVES" != 'true' ]]; then
+            sed -i '/<!-- Green Eaves -->/,/<!-- End Green Eaves -->/d' site-dist/Property/property.html
+            sed -i '\|/Property/properties/Green-Eaves\.html</loc>|d' site-dist/sitemap.xml
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
