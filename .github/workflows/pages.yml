@@ -37,6 +37,7 @@ jobs:
       - name: Stage site files
         env:
           PUBLISH_GREEN_EAVES: 'false'
+          PUBLISH_ZEN_SERENDIPITY: 'false'
         run: |
           mkdir -p site-dist
           draft_excludes=()
@@ -44,6 +45,13 @@ jobs:
             draft_excludes+=(
               --exclude='/Property/properties/Green-Eaves.html'
               --exclude='/Resources/GreenEaves/'
+            )
+          fi
+          if [[ "$PUBLISH_ZEN_SERENDIPITY" != 'true' ]]; then
+            draft_excludes+=(
+              --exclude='/Property/properties/Zen-Serendipity-Suite.html'
+              --exclude='/Property/properties/Tranquility-Place-Goose-Valley.html'
+              --exclude='/Resources/Goose-Valley/'
             )
           fi
 
@@ -60,6 +68,10 @@ jobs:
           if [[ "$PUBLISH_GREEN_EAVES" != 'true' ]]; then
             sed -i '/<!-- Green Eaves -->/,/<!-- End Green Eaves -->/d' site-dist/Property/property.html
             sed -i '\|/Property/properties/Green-Eaves\.html</loc>|d' site-dist/sitemap.xml
+          fi
+          if [[ "$PUBLISH_ZEN_SERENDIPITY" != 'true' ]]; then
+            sed -i '/<!-- Zen Serendipity Suite -->/,/<!-- End Zen Serendipity Suite -->/d' site-dist/Property/property.html site-dist/ABOUT/about.html
+            sed -i '\|/Property/properties/Zen-Serendipity-Suite\.html</loc>|d' site-dist/sitemap.xml
           fi
 
       - name: Upload Pages artifact
