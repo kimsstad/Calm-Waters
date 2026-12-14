@@ -37,7 +37,7 @@ jobs:
       - name: Stage site files
         env:
           PUBLISH_GREEN_EAVES: 'false'
-          PUBLISH_ZEN_SERENDIPITY: 'false'
+          PUBLISH_ZEN_SERENDIPITY: 'true'
         run: |
           mkdir -p site-dist
           draft_excludes=()
@@ -52,6 +52,7 @@ jobs:
               --exclude='/Property/properties/Zen-Serendipity-Suite.html'
               --exclude='/Property/properties/Tranquility-Place-Goose-Valley.html'
               --exclude='/Resources/Goose-Valley/'
+              --exclude='/Resources/ZenSerendipity/'
             )
           fi
 

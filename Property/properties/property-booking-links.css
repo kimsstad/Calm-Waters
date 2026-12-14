@@ -88,6 +88,11 @@ a.booking-platform-card:focus-visible {
 }
 
 @media (min-width: 901px) {
+  .booking-platforms:has(> .booking-platform-card:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 300px));
+    justify-content: center;
+  }
+
   .booking-platform-card:only-child {
     grid-column: 2;
   }
